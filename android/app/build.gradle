@@ -10,13 +10,28 @@ android {
         applicationId 'com.liuchenzhi.polyforge'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 3
+        versionName '3.0'
+    }
+
+    signingConfigs {
+        release {
+            def ks = rootProject.file('../.secrets/polyforge-release.jks')
+            if (ks.exists()) {
+                storeFile ks
+                storePassword rootProject.file('../.secrets/keystore-password.txt').text.trim()
+                keyAlias 'polyforge'
+                keyPassword rootProject.file('../.secrets/keystore-password.txt').text.trim()
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            if (rootProject.file('../.secrets/polyforge-release.jks').exists()) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
